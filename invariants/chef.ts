@@ -113,3 +113,14 @@ export function withdraw(
     harvested,
   };
 }
+
+/**
+ * Stake weight as floor basis points of totalWeight (0–10000).
+ * Weight is not an NFT transfer. Empty pool is 0.
+ */
+export function weightShareBps(stake: Stake, pool: Pool): bigint {
+  if (pool.totalWeight < 0n || stake.weight < 0n) throw new Error("bad weight");
+  if (stake.weight > pool.totalWeight) throw new Error("stake exceeds total weight");
+  if (pool.totalWeight === 0n) return 0n;
+  return (stake.weight * 10_000n) / pool.totalWeight;
+}
