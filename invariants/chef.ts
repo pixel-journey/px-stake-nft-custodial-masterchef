@@ -124,3 +124,8 @@ export function weightShareBps(stake: Stake, pool: Pool): bigint {
   if (pool.totalWeight === 0n) return 0n;
   return (stake.weight * 10_000n) / pool.totalWeight;
 }
+
+/** True when no stake weight is in the pool. */
+export function isEmptyPool(pool: Pool): boolean {
+  return pool.totalWeight === 0n;
+}
