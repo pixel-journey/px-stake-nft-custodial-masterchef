@@ -134,3 +134,8 @@ export function isEmptyPool(pool: Pool): boolean {
 export function isFullShare(stake: Stake, pool: Pool): boolean {
   return weightShareBps(stake, pool) === 10_000n;
 }
+
+/** True when pending reward is strictly positive. Weight is not an NFT transfer. */
+export function hasPending(pool: Pool, stake: Stake, now: bigint): boolean {
+  return pending(pool, stake, now) > 0n;
+}
