@@ -129,3 +129,8 @@ export function weightShareBps(stake: Stake, pool: Pool): bigint {
 export function isEmptyPool(pool: Pool): boolean {
   return pool.totalWeight === 0n;
 }
+
+/** True when this stake holds the entire pool weight (10000 bps). */
+export function isFullShare(stake: Stake, pool: Pool): boolean {
+  return weightShareBps(stake, pool) === 10_000n;
+}
