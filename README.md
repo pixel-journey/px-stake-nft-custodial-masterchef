@@ -6,6 +6,8 @@
 
 **Goal:** MasterChef-style **acc-per-share** emission: harvested plus still-pending equals `elapsed * rewardPerSec`. Deposit/withdraw harvest on the old weight first.
 
+Five empty seconds at reward `10` add nothing to the index. A later one-second stake claims `10`, not `60`. One third plus two thirds is `9999` bps, not `10000`. [EMPTY-SECONDS.md](EMPTY-SECONDS.md).
+
 **Code under test:** `npm test` (unit + composition + unsigned claim client). Pure accounting — no wasm in this repo.
 
 **Build record, not this course:** a private compiler tree `pxchef` exists and is **not deployed**. It does not custody NFTs or transfer rewards. The course is `npm test` in this repository.
